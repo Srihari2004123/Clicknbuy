@@ -12,4 +12,5 @@ public class ClickNBuyApplication {
 		SpringApplication.run(ClickNBuyApplication.class, args);
 	}
 
+
 }
