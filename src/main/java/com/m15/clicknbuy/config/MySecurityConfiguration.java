@@ -21,7 +21,7 @@ public class MySecurityConfiguration {
 	SecurityFilterChain chain(HttpSecurity http) throws Exception {
 		return http.csrf(csrf -> csrf.disable())
 				.authorizeHttpRequests(
-						req -> req.requestMatchers("/", "/register", "/otp", "/resend-otp", "/forgot-password","/reset-password")
+						req -> req.requestMatchers("/", "/register", "/otp", "/resend-otp", "/forgot-password","/reset-password", "/images/**", "/css/**", "/js/**")
 								.permitAll().requestMatchers("/user/**").hasAuthority("ROLE_USER").requestMatchers("/admin/**")
 								.hasAuthority("ADMIN").anyRequest().authenticated())
 				.formLogin(form -> form.loginPage("/login").defaultSuccessUrl("/", true).permitAll())

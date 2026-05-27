@@ -44,8 +44,12 @@ public class AdminServiceImpl implements AdminService {
 
 	}
 
+	@Autowired
+	com.m15.clicknbuy.repository.CartItemRepository cartItemRepository;
+
 	@Override
 	public String deleteProduct(Long id, HttpSession session) {
+		cartItemRepository.deleteByProductId(id);
 		productRepository.deleteById(id);
 		session.setAttribute("success", "Product Deleted Success");
 		return "redirect:/";
